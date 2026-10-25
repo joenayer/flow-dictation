@@ -1,9 +1,11 @@
-# Flow Dictation
+# Pellin
 
 English voice dictation with speech recognition on your own device. Record,
 review the text, then copy it or insert it into a supported app.
 
-**[Download Flow Preview 1.5.0 for Android](https://github.com/joenayer/flow-releases/releases/tag/android-v1.5.0)**
+**[Download Pellin Preview 2.3.15 for Android](https://github.com/joenayer/flow-releases/releases/tag/android-v2.3.15)**
+
+**[Download Pellin 2.3.16 for Windows](https://github.com/joenayer/flow-releases/releases/tag/android-v2.3.15)** — `Pellin-Setup.exe` in the same release.
 
 [Phone setup](android/INSTALL.md) | [Custom words](android/docs/vocabulary.md) |
 [Release notes](CHANGELOG.md)
@@ -12,10 +14,10 @@ review the text, then copy it or insert it into a supported app.
 
 | Platform | Current state | Start here |
 | --- | --- | --- |
-| Android 8+ | Installable 1.5.0 preview. Speech models download separately. | [Phone setup](android/INSTALL.md) |
+| Android 8+ | Preview 2.3.15 (version code 25). Speech models download separately. | [Phone setup](android/INSTALL.md) |
 | Linux X11 | Python/Qt desktop app, model setup, and user-service installer. | [Linux setup](docs/linux.md) |
 | Linux Wayland | Desktop controls are available; global shortcuts are not implemented. Insertion depends on the compositor and installed tools. | [Linux limits](docs/linux.md) |
-| Windows 10/11 | Python/Qt app and per-user installer are implemented. Live Windows integration still needs verification. | [Windows setup](docs/windows.md) |
+| Windows 10/11 | Ships as 2.3.16 with a per-user installer; the models are bundled, and delivery is verified in daily use. | [Windows setup](docs/windows.md) |
 
 Recognition accuracy and microphone behavior vary by phone. Desktop features
 and limitations are listed in the platform guides.
@@ -23,13 +25,20 @@ and limitations are listed in the platform guides.
 ## Android preview
 
 - Record in the app or through a floating talk button, with a microphone-level
-  waveform and a visible processing state after you finish.
-- Resize the button with a pinch gesture or the Settings slider. Choose what
-  long presses, double taps, and triple taps do.
+  waveform and a visible processing state after you finish. You can also watch
+  your words appear live while you talk (optional, off by default), and let
+  the app stop on its own after a stretch of silence.
+- Make the floating button yours from its own page in Settings: transparency
+  and size sliders and a colour picker, with a live preview. Choose what long
+  presses, double taps, and triple taps do.
 - Review and edit transcripts, search history, or copy, share, and export text.
+  Record longer voice notes in the redesigned note recorder.
 - Optionally insert text into a supported focused field through Android
-  Accessibility. Failed or unconfirmed insertion attempts a clipboard copy;
-  the transcript remains available in Flow.
+  Accessibility. The floating button also appears in apps whose message box
+  only takes focus once you start typing. Failed or unconfirmed insertion
+  attempts a clipboard copy; the transcript remains available in Pellin.
+- A dark theme follows your phone's appearance by default; light or dark can
+  be forced in Settings.
 - Download recommended Parakeet or choose Moonshine Tiny or Whisper. Recognition
   works offline after setup. No speech model is bundled in the APK.
 - Add spelling corrections, or transfer personal words and corrections from
@@ -72,7 +81,9 @@ over an existing Preview requires a matching signing certificate; see
 
 ## License and contribution policy
 
-Flow's original source code is available under the [MIT License](LICENSE).
+Pellin's original source code is available under the [MIT License](LICENSE).
+This repository is the public source snapshot, published from the project's
+private working repository as releases land.
 You may use, modify, and redistribute it under that license, including in
 commercial products. Dependencies and model files keep their own upstream terms;
 see [third-party components](THIRD_PARTY_NOTICES.md).
