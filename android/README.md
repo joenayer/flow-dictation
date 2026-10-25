@@ -1,8 +1,8 @@
-# Flow Dictation for Android
+# Pellin for Android
 
-Flow Dictation is an English speech-to-text app for Android. Recognition runs
+Pellin is an English speech-to-text app for Android. Recognition runs
 on the phone after you install a speech model. Audio and transcripts stay on
-the device. Android 1.5.0 is version code 8 and installs as **Flow Preview**.
+the device. Android 2.3.15 is version code 25 and installs as **Pellin**.
 
 ## Install on a phone
 
@@ -12,10 +12,10 @@ and how to preserve your saved data when updating.
 
 ## What it does
 
-- Record in Flow or use the optional floating microphone over other apps.
+- Record in Pellin or use the optional floating microphone over other apps.
 - Review, edit, copy, share, and save transcripts in history.
 - Optionally use Android Accessibility to put text in a supported focused
-  field. If insertion fails, Flow keeps the transcript available to copy.
+  field. If insertion fails, Pellin keeps the transcript available to copy.
 - Download Parakeet, Moonshine Tiny, Whisper Tiny.en, or Whisper Base.en from
   Settings. Speech recognition works offline after a model is installed.
 - Add words and “Heard as” aliases under **Settings > Custom vocabulary**.

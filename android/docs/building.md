@@ -1,4 +1,4 @@
-# Building Flow for Android
+# Building Pellin for Android
 
 This guide covers local Android builds. Phone installation steps are in
 [INSTALL.md](../INSTALL.md); behavior of custom words and aliases is in
@@ -7,17 +7,17 @@ This guide covers local Android builds. Phone installation steps are in
 ## Requirements
 
 - JDK 17
-- Android SDK platform 34 and build-tools 34.0.0
+- Android SDK platform 36 and build-tools 36.0.0
 - A POSIX shell with `curl`, `tar`, and `sha256sum` for fetching Android
   dependencies (Linux, WSL, or Git Bash; on macOS, install GNU coreutils and
   ensure its `sha256sum` is on `PATH`)
 
-The app uses Android Gradle Plugin 8.5.2, Gradle 8.7, and Kotlin 1.9.24. The
+The app uses Android Gradle Plugin 8.11.1, Gradle 8.13, and Kotlin 2.1.21. The
 Gradle wrapper is in `android/`. Set `JAVA_HOME` to JDK 17 and `ANDROID_HOME`
 to your installed SDK, or set `sdk.dir` in an untracked `android/local.properties`.
-Android 1.5.0 is version code 8; the
-preview package ID is `com.flowdictation.android.preview`, with minimum SDK 26
-and target/compile SDK 34.
+Android 2.3.15 is version code 25; the base package ID is
+`com.flowdictation.android` and the preview build adds the `.preview`
+suffix, with minimum SDK 26 and target/compile SDK 36.
 
 ## Fetch dependencies and build
 
@@ -51,7 +51,7 @@ package it with:
 
 The package script checks the Preview package, version, ABI, internet
 permission, and APK signature, then writes the versioned APK, SHA-256 file, and
-build details into `dist/`. It needs Android build-tools 34.0.0, including
+build details into `dist/`. It needs Android build-tools 36.0.0, including
 `apksigner` and `aapt`; set `APKSIGNER` or `AAPT` if those tools are not on the
 expected path. Packaging does not create or replace a signing key.
 
@@ -61,7 +61,7 @@ For update compatibility details, see [Preview signing](preview-signing.md).
 
 The packaging script `scripts/build-preview.ps1` can build universal and ARM64
 Preview APKs and write checksums and build details to `dist/`. It requires
-JDK 17, Android SDK build-tools 34.0.0, and a signing key whose certificate
+JDK 17, Android SDK build-tools 36.0.0, and a signing key whose certificate
 matches the official release certificate:
 
 ```text
@@ -81,11 +81,11 @@ checkout. An ordinary local debug build does not need the official signing key.
 
 Preview APK updates require the same signing certificate as the installed
 Preview. Official APK checksums are on the
-[1.5.0 release page](https://github.com/joenayer/flow-releases/releases/tag/android-v1.5.0).
+[2.3.15 release page](https://github.com/joenayer/flow-releases/releases/tag/android-v2.3.15).
 
 ## CI and official downloads
 
 After checks pass, public source CI makes a development APK and checksum
 available as build artifacts. The APK uses temporary signing and cannot update
 the official Preview. Official matching-key APKs are distributed through the
-[Flow Releases repository](https://github.com/joenayer/flow-releases/releases).
+[Pellin releases repository](https://github.com/joenayer/flow-releases/releases).
