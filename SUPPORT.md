@@ -7,7 +7,7 @@ model, and timing information useful for troubleshooting.
 
 For a bug report, include:
 
-1. Flow version, device, and operating-system version.
+1. Pellin version, device, and operating-system version.
 2. The selected model and whether cleanup or vocabulary corrections were enabled.
 3. Short steps, what you expected, and what happened instead.
 4. Any exact error message, with private details removed.
@@ -23,7 +23,7 @@ expected behavior. Adding a word alone does not train the Android recognizer.
 ## Finishing or pasting seems slow
 
 Include recording length and the last Stop-to-text timing breakdown from
-Android Settings. Note whether Flow was loading the model, transcribing, or
+Android Settings. Note whether Pellin was loading the model, transcribing, or
 inserting text. Name the target app and keyboard without private text. Check
 the field before manually pasting an unconfirmed insertion.
 

@@ -1,6 +1,6 @@
 # Documentation
 
-## Use Flow
+## Use Pellin
 
 - [Install Android](../android/INSTALL.md)
 - [Android features](../android/README.md)

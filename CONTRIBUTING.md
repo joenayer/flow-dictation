@@ -1,12 +1,18 @@
 # Contribution policy
 
-Flow is maintained by the project maintainer. **Outside pull requests and code
+Pellin is maintained by the project maintainer. **Outside pull requests and code
 contributions are not accepted**, including patches submitted through issues.
 Please use [Issues](https://github.com/joenayer/flow-dictation/issues) for bug
 reports rather than proposed code changes. A report does not guarantee a fix
 or response.
 
-The [MIT License](LICENSE) permits you to use, modify, and redistribute Flow's
+This public repository is the published source snapshot and the one public
+home for the project: issues and support live here (see [SUPPORT.md](SUPPORT.md)).
+Day-to-day development happens in a private working repository and lands
+here as releases are published, so this tree can lag the newest build
+between releases.
+
+The [MIT License](LICENSE) permits you to use, modify, and redistribute Pellin's
 original source code, including in your own fork. This contribution policy
 governs what is accepted into this repository; it does not restrict those
 license permissions. Dependencies and models keep their own upstream terms.
@@ -39,7 +45,7 @@ GitHub noreply email in commits; keep personal contact details out of metadata.
 | Documentation | `python scripts/check_docs.py`, review commands and versions, then `git diff --check` |
 
 See [testing and evidence](docs/testing.md) for device checks and automated-suite
-limits. Installers change startup configuration and may start Flow.
+limits. Installers change startup configuration and may start Pellin.
 
 ## Maintainer changes
 

@@ -1,6 +1,6 @@
 # Security reporting
 
-Found a security problem in Pellin (Flow)? Please report it privately, so we
+Found a security problem in Pellin? Please report it privately, so we
 can fix it before the details are public.
 
 ## Report a vulnerability
