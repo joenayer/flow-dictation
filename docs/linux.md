@@ -1,6 +1,9 @@
 # Linux desktop setup
 
-Flow has a Python desktop app for Linux. Global shortcuts are implemented for
+Pellin has a Python desktop app for Linux. There is no packaged Linux
+release; Windows is the packaged desktop build (see the
+[Windows guide](windows.md)). Linux runs from a source checkout, as below.
+Global shortcuts are implemented for
 X11. On Wayland, the global-shortcut backend is a stub, so use the controls in
 the app window. Text insertion depends on the session and installed typing
 tools; the app can copy the result to the clipboard when typing is unavailable.
@@ -43,7 +46,7 @@ To start the app from the checkout:
 .venv/bin/python -m flow.flowd
 ```
 
-To install the user systemd service and start Flow at login:
+To install the user systemd service and start Pellin at login:
 
 ```sh
 ./packaging/install.sh
@@ -79,7 +82,7 @@ criterion, not an installation requirement or a promise for every computer.
 
 ## Session limits
 
-On X11, Flow registers global shortcuts. On Wayland, the current backend raises
+On X11, Pellin registers global shortcuts. On Wayland, the current backend raises
 an error when global shortcuts are requested; start, stop, and cancel from the
 app window instead. The `wtype` typing backend may work in supported Wayland
 compositors, but this project does not claim it works in every compositor or
@@ -87,4 +90,4 @@ target app.
 
 Linux device behavior has not been verified by this setup guide. Test the
 microphone, shortcut behavior, and text insertion in the desktop session where
-you plan to use Flow.
+you plan to use Pellin.

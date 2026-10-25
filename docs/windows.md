@@ -1,106 +1,76 @@
 # Windows desktop setup
 
-Flow includes a Windows desktop backend, but it has not been run on a real
-Windows computer. The installer, microphone capture, global shortcuts, typing,
-tray, display scaling, and uninstall behavior remain unverified on Windows.
-Treat these instructions as a setup preview, not a tested Windows release.
+Pellin for Windows ships as a per-user installer and is verified in daily
+use. Speech recognition runs on the computer. The installer bundles the
+recommended speech model, so setup works offline; after that, the app
+connects only to check GitHub for a newer version (and download it when
+you approve) or to download a model you choose.
 
-## Requirements
+## Install
 
-- 64-bit Windows 10 or 11.
-- Python 3.10 or newer on `PATH`. The installer uses `python` by default.
-- A microphone, with desktop-app microphone access allowed in Windows
-  Settings.
-- Internet access and about 2 GB of free space for the copied app, Python
-  environment, models, and setup files. Model download is optional during
-  installation with `-NoModels`.
+1. Download **Pellin-Setup.exe** from the
+   [latest release](https://github.com/joenayer/flow-releases/releases)
+   (the current desktop version, 2.3.16, is in the
+   [2.3.15 release](https://github.com/joenayer/flow-releases/releases/tag/android-v2.3.15)).
+2. Run it. The installer is per-user and needs no administrator access.
+   It is unsigned, so Windows SmartScreen will warn — choose
+   **More info → Run anyway**.
+3. Pellin installs to `%LOCALAPPDATA%\Programs\Pellin` and can start at
+   login. Allow microphone access when Windows asks.
 
-## Install from a checkout
+Allow about 2 GB of free space for the app and its bundled model.
 
-Open PowerShell in the repository checkout and run:
+## Files
 
-```powershell
-powershell -ExecutionPolicy Bypass -File packaging\windows\Install-Flow.ps1
-```
+Settings, history, logs, and downloaded models live under
+`%LOCALAPPDATA%\Pellin` — settings in `config\settings.json`, history in
+`history\history.jsonl`. These are local files, not encrypted application
+storage: your Windows account, device security, and backup software
+affect who can read them. See [Privacy](../PRIVACY.md).
 
-The installer copies the checkout to
-`%LOCALAPPDATA%\flow-linux\app`, creates a private Python environment,
-installs `packaging\windows\requirements-windows.txt`, and installs the
-speech models unless `-NoModels` is supplied. It adds a Start Menu shortcut
-and, by default, starts Flow at login through the current user's `HKCU Run`
-entry. No administrator access is intended.
+Installs from before the Pellin rename keep their data under the legacy
+`%LOCALAPPDATA%\flow-linux` folders; the app reads those and migrates
+copies non-destructively.
 
-Options:
+## Shortcuts
 
-- `-NoModels` skips the model download. Later, open PowerShell in the installed
-  app folder and run:
-
-  ```powershell
-  $appDir = "$env:LOCALAPPDATA\flow-linux\app"
-  & "$appDir\scripts\fetch_models.ps1" -AppDir $appDir -PythonExe "$appDir\.venv\Scripts\python.exe"
-  ```
-- `-NoAutostart` skips the login entry.
-- `-InstallDir <path>` changes the app install directory. Settings and user
-  data remain in the Windows AppData locations listed below.
-- `-PythonExe <path>` selects the Python used to create the environment.
-
-After installation, launch **flow** from the Start Menu. The app also supports
-launching from PowerShell in the installed directory:
-
-```powershell
-.\.venv\Scripts\python.exe -m flow.flowd
-```
-
-To uninstall the app and keep its settings, history, and notes:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File packaging\windows\Uninstall-Flow.ps1
-```
-
-Add `-Purge` only when you also want the install directory and
-`%APPDATA%\flow-linux` settings removed. The uninstaller removes Flow's Start
-Menu shortcut and its `HKCU Run` login entry.
-
-## Files and shortcuts
-
-Settings are stored in `%APPDATA%\flow-linux\settings.json`. History and notes
-are stored under `%LOCALAPPDATA%\flow-linux`. By default, the app and models
-are under `%LOCALAPPDATA%\flow-linux\app`; `-InstallDir` changes this path.
-The installer creates the Start
-Menu shortcut in `%APPDATA%\Microsoft\Windows\Start Menu\Programs\flow-linux`.
-
-Current default shortcuts are:
+Default shortcuts (change them in Settings):
 
 | Action | Shortcut |
 | --- | --- |
 | Hold to dictate | `Alt+W` |
-| Toggle hands-free | `Alt+E` or double-tap `Alt+W` |
+| Toggle hands-free | `Alt+E` |
 | Command mode | `Alt+G` |
 | Paste last transcript | `Alt+B` |
 | Copy last transcript | `Alt+C` |
 | Cancel | `Esc` |
 
-You can change shortcuts in Settings. The Windows backend contains filtering
-for configured shortcut and injected-key events, but actual key behavior and
-conflicts need testing on Windows. Rebind any shortcut that conflicts with an
-app or Windows feature.
+Rebind any shortcut that conflicts with an app or a Windows feature.
 
-Command mode starts with “hey flow”. Supported commands include “new line”,
-“new paragraph”, “press enter”, “delete last word”, “undo”, “select all”,
-“date”, “time”, “type …”, “spell …”, “shout …”, and “small …”. Text and key
-actions are sent through the Windows typing backend. Target-app behavior has
-not been verified; use the app's Copy control if typing does not work.
+Command mode starts with "hey flow". Supported commands include "new
+line", "new paragraph", "press enter", "delete last word", "undo",
+"select all", "date", "time", "type …", "spell …", "shout …", and
+"small …". Text and key actions go through the Windows typing backend,
+and delivery into Electron apps (such as T3) is verified after sending.
+If typing does not land in a particular app, use the app's Copy control
+and paste manually.
 
-## Verification limits
+## Speech models
 
-The Python tests include mocked Windows-backend checks and a live listener
-check that only runs on Windows. Running the mocked tests on Linux does not
-verify Windows microphone capture, shortcut delivery, typing, installer
-behavior, or user-data preservation. No Windows CI job currently covers these
-paths.
+The full installer bundles the recommended model. Seven models are
+available in Settings → Speech model, with Parakeet v3 the recommended
+default; extra models download on demand, each verified against a pinned
+checksum before it is activated.
 
-Setup downloads Python packages and, unless `-NoModels` is used, speech models.
-This repository has not completed Windows network testing, so it does not make
-a verified claim about all network activity after installation. Physical
-Windows testing is required before treating the installer or app behavior as
-ready for general use.
+## Uninstall
+
+Uninstall from **Windows Settings → Apps**. Uninstalling removes the
+program. Your settings, history, and models under
+`%LOCALAPPDATA%\Pellin` stay on the computer unless you delete that
+folder yourself.
+
+## Building from source
+
+The Windows app is the same Python/PySide6 codebase as Linux. Day-to-day
+development happens in the project's private working repository; this
+public repository carries the published source snapshot per release.

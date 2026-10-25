@@ -17,7 +17,7 @@ review the text, then copy it or insert it into a supported app.
 | Android 8+ | Preview 2.3.15 (version code 25). Speech models download separately. | [Phone setup](android/INSTALL.md) |
 | Linux X11 | Python/Qt desktop app, model setup, and user-service installer. | [Linux setup](docs/linux.md) |
 | Linux Wayland | Desktop controls are available; global shortcuts are not implemented. Insertion depends on the compositor and installed tools. | [Linux limits](docs/linux.md) |
-| Windows 10/11 | Ships as 2.3.16 with a per-user installer; the models are bundled, and delivery is verified in daily use. | [Windows setup](docs/windows.md) |
+| Windows 10/11 | Ships as 2.3.16 with a per-user installer; the recommended model is bundled, and delivery is verified in daily use. | [Windows setup](docs/windows.md) |
 
 Recognition accuracy and microphone behavior vary by phone. Desktop features
 and limitations are listed in the platform guides.
