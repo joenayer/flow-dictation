@@ -25,10 +25,13 @@ preview build can check GitHub for a newer preview release and, when you
 approve it, download the update package from GitHub. Those requests carry
 the same normal connection information and nothing about your dictation.
 
-**Desktop.** The install scripts download runtimes and models once; after
-installation the desktop app is fully offline. Sharing or exporting text,
-opening a link, or moving a dictionary file uses the app or service you
-choose; that destination has its own privacy rules.
+**Desktop.** The installer and the app download the speech models you
+choose from the same public model releases. The desktop app can also
+check GitHub for a newer version and, when you approve it, download the
+update from GitHub. Apart from those model downloads and update checks,
+the desktop app works fully offline and sends nothing anywhere. Sharing
+or exporting text, opening a link, or moving a dictionary file uses the
+app or service you choose; that destination has its own privacy rules.
 
 ## What the accessibility integration sees (Android)
 
@@ -48,10 +51,12 @@ service looks only at the focused text field of the app you are using:
   never field contents), so the App styles page can list them.
 
 None of this is stored beyond what is described, transmitted anywhere, or
-used for anything else. A developer diagnostics switch in Settings can
-record why the floating microphone did or did not appear (app package name
-and which check failed — never field text). It is off by default, the
-record stays in memory on the phone, and turning the switch off clears it.
+used for anything else. Developer diagnostics in Settings sit behind a
+separate consent and are off by default. They can record why the floating
+microphone did or did not appear, and similar traces (app package names
+and check outcomes — never field text, dictation, or audio). The record
+stays on the phone unless you choose to export it or attach it to a bug
+report you send; turning diagnostics off clears it.
 
 ## Storage and permissions (Android)
 
@@ -61,11 +66,14 @@ record stays in memory on the phone, and turning the switch off clears it.
 - History, custom vocabulary, and settings live in Pellin's private app
   storage. History is on by default and retains both the original
   recognized text and the saved text. You can turn history off or clear it
-  in Settings; turning it off keeps entries already saved.
-- Audio is held in memory during a take. There is no saved-audio library.
+  in Settings, or set it to delete itself automatically after 7, 30, or 90
+  days; turning it off keeps entries already saved.
+- Dictation audio is held in memory during a take and is not kept. Voice
+  notes are different: when you record one, the recording and its
+  transcript are saved in Pellin's private app storage on the device, and
+  stay there until you delete the note.
 - Downloaded models are stored in private app storage and can be deleted
-  in Settings (Settings → Delete a downloaded model), which frees the
-  space they use.
+  from the Speech model page in Settings, which frees the space they use.
 - "Only my voice" is off by default. If you enrol a voice profile, the
   profile (a mathematical voice print, never audio) stays on the device.
 - The app opts out of Android cloud backup and device-transfer backup.
@@ -109,6 +117,11 @@ safe and remove copies you no longer need. Android previews the transfer
 before you confirm changes to Pellin's vocabulary.
 
 ## Reporting problems
+
+The app's Report a Bug button never sends anything itself. It opens your
+own mail app with a pre-addressed draft that you can read, edit, and
+choose to send or discard; if developer diagnostics are on, you can
+choose to attach the diagnostics file described above.
 
 Use a short invented example instead of real private dictation. Redact
 account names, recordings, vocabulary, paths, and text in screenshots or
